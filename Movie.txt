@@ -1,0 +1,193 @@
+Given Schema:
+
+Bookings (
+  booking_id,
+  user_name,
+  user_email,
+  movie_name,
+  theatre_name,
+  theatre_location,
+  show_time,
+  seat_numbers,
+  total_price,
+  payment_status
+)
+
+Task:
+
+A1:
+
+Identify issues in the given schema and classify them appropriately.
+
+1)Data Redundancy(data repeatition)
+ -->Here the data same data is repeated for each booking like the data columns username,user_email,theatre_name,location etc are repeated for each ticket
+ -->If in the scenario a person books n number of tickets then all the above mentioned data are repeated for n number of tickets
+
+2)Diffcult in updating:
+ -->Here as the data are repeated in each and every booking ,the updating of all the data is another problem
+
+3)Deletion problem:
+-->Here in the schema as the all the data are stored in single table bookings,if the person deletes the booking then whole info about the user,theatre,and location will be deleted at onces
+
+4)Violates 2NF:
+--> This given schema violates the 2NF normalisation because all the columns here are not directly dependent on the primary key(booking_id) or instead it shows the partial dependency like the username,user_email depends on the user not on the booking_id.
+
+5)Violates 1NF:
+--> In the given schema the 1NF normalisation may be violated if all the data are stored in one single column like in the case of the seat_numbers,booked seats may stored in same column.
+
+6)Data insertion problem:
+-->Here as the is only table that stores all the details and all the data are linked to the primary key(booking_id),so if you want to store the movie details but it would only be possible if there is booking_id means movie details,theatre details etc are only be shown if the booking exists.
+
+
+
+2NF:
+ User table:
+ user_id[PK]
+ user_name
+ user_email
+
+Movie table:
+ Movie_id[PK]
+ show_time
+ movie_name
+
+Payment table:
+ payment_id[PK]
+ payment_status
+ total_price
+
+
+Theatre table:
+ Theatre_id[PK]
+ Theatre_name
+ location
+
+Booking Table:
+ booking_id[PK]
+ user_id[FK]
+ payment_id[FK]
+ Movie_id[FK]
+ Theatre_id[FK]
+
+---
+
+3NF:
+
+User table:
+ user_id[PK]
+ user_name
+ user_email
+
+Movie table:
+ Movie_id[PK]
+ movie_name
+ movie type
+
+Payment table:
+ payment_id[PK]
+ booking_id[FK]
+ payment_status
+ total_price
+
+
+Theatre table:
+ Theatre_id[PK]
+ Theatre_name
+ location
+
+Seat Table:
+ seat_id [PK]
+ booking_id [FK]
+ seat_number
+ seat_type
+
+Booking Table:
+ booking_id[PK]
+ user_id[FK]
+ show_id[FK]
+
+Show Table:
+ show_id (PK)
+ movie_id (FK)
+ theatre_id (FK)
+ show_time
+
+
+---
+A3
+
+Assumptions:
+
+1)one user can make the more than one booking
+2)one movie can have multiple showtimes
+3)one booking can have multiple seats selected
+4)for each booking one payment is made
+5)payment depends on booking
+6)user details are unique by user_id
+7)each seat belongs to one booking per one movie
+
+---
+ 
+
+SECTION B
+
+B1:
+
+User table related:
+**-->**can the user have different account using single email
+-->what are the details of the users should be stored
+
+Movie table related:
+-->can the movie have different languages
+-->Should we store movie duration, rating, or description etc
+
+Theatre table related:
+-->Can one theatre have multiple screens
+-->Do screens have unique names/numbers within a theatre
+
+Seat table related:
+-->What happens if two users try to book the same seat at the same time
+-->what are the seat types
+
+show table related:
+-->what are the time gap between the shows
+-->what should be the interval duration
+
+booking table related:
+-->should the booking be stored permanently or temporary
+-->can the user can cancel the booking
+
+payment table related:
+-->on which the price of the seat  depend on time or type of seat
+-->what are the payment methods are satisfied
+
+---
+
+B2 & B3 :
+
+The queries are in the Query.sql file.
+
+Update During Development:
+
+
+Booking(
+  booking_id PRIMARY KEY,
+  show_id,
+  FOREIGN KEY (show_id) REFERENCES Show(show_id)
+)
+
+Booking_User_Seat(
+  booking_user_seat_id PRIMARY KEY,
+  booking_id,
+  user_id,
+  seat_id,
+  FOREIGN KEY (booking_id) REFERENCES Booking(booking_id),
+  FOREIGN KEY (user_id) REFERENCES User(user_id),
+  FOREIGN KEY (seat_id) REFERENCES Seat(seat_id)
+)
+
+--------------------------------------------------------------------------------------------------
+
+SECTION C
+
+The queries are in the Retrive.sql file
